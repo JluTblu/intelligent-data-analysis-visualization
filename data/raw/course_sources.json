@@ -1,0 +1,112 @@
+{
+  "public_url": "https://disk.yandex.ru/d/waiZmiOzun8EZA",
+  "retrieved": "2026-12-04",
+  "files": [
+    {
+      "path": "data/raw/MODEL_PREDICTIONS_target.parquet",
+      "course_path": "/Datasets/Задание 2: Инференс модели/Готовые данные/MODEL_PREDICTIONS_target.parquet",
+      "bytes": 14427497,
+      "sha256": "eed90d79ffab0fd485f97cbe899c351aca62f9293ba4ef1c40199eda377baed2"
+    },
+    {
+      "path": "data/raw/iavd_incidents_raw3_target.parquet",
+      "course_path": "/Datasets/Задание 2: Инференс модели/Готовые данные/iavd_incidents_raw3_target.parquet",
+      "bytes": 4078817,
+      "sha256": "00c7e45e5fdfd361fc631bdd2a621940f0df3804d16a3ebd750f719545658c64"
+    },
+    {
+      "path": "data/raw/iavd_incidents_raw3_field_dictionary.md",
+      "course_path": "/Datasets/Задание 2: Инференс модели/Готовые данные/iavd_incidents_raw3_field_dictionary.md",
+      "bytes": 18674,
+      "sha256": "48bd51fa001536e630c2ac31e0d78a83421d9e0d440c044c8ad2eb2bcfae8232"
+    },
+    {
+      "path": "data/raw/shap/cards_control.csv",
+      "course_path": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+      "bytes": 4959,
+      "sha256": "bd0f443f70f36ff502c2d84c82e599e3da0a0ab606eafa04aadde19c78c4cfb3"
+    },
+    {
+      "path": "data/raw/shap/cards_practice.csv",
+      "course_path": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+      "bytes": 19041,
+      "sha256": "93f1131d58951facff06b6e32455d6432c1ad0f3d14701cc24aa3844bb7de4e2"
+    },
+    {
+      "path": "data/raw/shap/cards_raw.parquet",
+      "course_path": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+      "bytes": 397017,
+      "sha256": "3391c3ad210f91174ef9b07a38515cb373951622077ddf76c26e357970cc146c"
+    },
+    {
+      "path": "data/raw/shap/feature_mapping.csv",
+      "course_path": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+      "bytes": 94833,
+      "sha256": "37396cf84288a21b4dca1990a6b84a9c96152809928e185b577bac92d4df741e"
+    },
+    {
+      "path": "data/raw/shap/freq_maps.json",
+      "course_path": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+      "bytes": 11696,
+      "sha256": "ef14fc3f6eff6ae95c71db897ffd080ad344837fd956789a9d371579adb7acdc"
+    },
+    {
+      "path": "data/raw/shap/model_card.md",
+      "course_path": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+      "bytes": 4879,
+      "sha256": "28d52350693fe4d7f7140626ee08bcc1c32069e2d095ef5a4502118773d6eeaf"
+    },
+    {
+      "path": "data/raw/shap/shap_cards.csv",
+      "course_path": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+      "bytes": 475432,
+      "sha256": "65213d81bd62a593a2b1e44861ba3e02243cb355e75326ee1fdff6f695feabc7"
+    }
+  ],
+  "model_control": {
+    "script": "models/lgbm_gate1__v001/predict_demo.py",
+    "archive": "/3.7_Пр_XAI/IAVD_3.7_ML_team.zip",
+    "model": "lgbm_gate1__v001",
+    "threshold": 0.019258739887821837,
+    "tolerance": 4e-07,
+    "max_abs_delta": 3.978285044725638e-07,
+    "cards": [
+      {
+        "EntityId": 493091,
+        "proba": 2.134082568237323e-07,
+        "expected_proba": 0.0,
+        "abs_delta": 2.134082568237323e-07
+      },
+      {
+        "EntityId": 495431,
+        "proba": 1.8203523349993613e-06,
+        "expected_proba": 2e-06,
+        "abs_delta": 1.796476650006386e-07
+      },
+      {
+        "EntityId": 508933,
+        "proba": 0.9999546021714956,
+        "expected_proba": 0.999955,
+        "abs_delta": 3.978285044725638e-07
+      },
+      {
+        "EntityId": 509589,
+        "proba": 0.9999996574404036,
+        "expected_proba": 1.0,
+        "abs_delta": 3.425595963557626e-07
+      },
+      {
+        "EntityId": 519103,
+        "proba": 0.018696235648453085,
+        "expected_proba": 0.018696,
+        "abs_delta": 2.3564845308410298e-07
+      }
+    ],
+    "sha256": {
+      "model.joblib": "0d0a73ca95ebdaf5963b0b88c4670a45971bb7c6fb7bc4bcfa2589b82df7798d",
+      "preproc.joblib": "eb272278312ad99b41f8e0c0a47e23a997d6aace3924f7b97067a276ab6c0474",
+      "control_cards.csv": "33761a97d205a50b86a08c9720a0c48cd558a7f1473549dae68ec95c7f65141d",
+      "predict_demo.py": "8798fb1bb38e6728b91579f68fb522fcb03105351d95b7aeb2f71ea8efefc282"
+    }
+  }
+}
