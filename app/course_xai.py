@@ -148,9 +148,24 @@ def source_value(card_id, feature):
     return values.get(feature, np.nan)
 
 
-def display(value, limit=None):
+def display(value, limit=None, multiline=False):
     if value is None or (isinstance(value, (float, np.floating)) and np.isnan(value)):
         return "Нет данных"
+    if isinstance(value, str) and value.strip().startswith("["):
+        try:
+            decoded = json.loads(value)
+        except ValueError:
+            pass
+        else:
+            if isinstance(decoded, list):
+                entries = ["Нет данных" if item is None else "Пустая строка" if item == "" else str(item)
+                           for item in decoded]
+                if not entries:
+                    value = "Пустой список"
+                elif multiline and len(entries) > 1:
+                    value = "\n".join(f"• {item}" for item in entries)
+                else:
+                    value = "; ".join(entries)
     value = f"{value:.6g}" if isinstance(value, (float, np.floating)) else str(value)
     return value[:limit] + "…" if limit and len(value) > limit else value
 
@@ -241,12 +256,13 @@ def feature_evidence(card_id, feature):
     source, title = description(feature)
     row = RAW.loc[int(card_id)]
     derived = feature not in RAW.columns
-    lines = [f"{title}. {'Производный признак' if derived else 'Исходное поле'}: {feature}.",
-             f"Значение до препроцессинга: {display(source_value(card_id, feature))}.",
+    heading = f"{title}. Производный признак: {feature}." if derived else f"Исходное поле: {feature}."
+    lines = [heading,
+             f"Значение до препроцессинга:\n{display(source_value(card_id, feature), multiline=True)}",
              f"Вклад: {float(SHAP.loc[int(card_id), feature]):+.6f} в логарифме шансов."]
-    for field in source.split("; "):
-        lines.append(f"{field}: {display(row.get(field), 3000)}")
     if derived:
+        for field in source.split("; "):
+            lines.append(f"Исходное поле {field}:\n{display(row.get(field), multiline=True)}")
         lines.append("Вклад относится к преобразованному признаку; выше показаны исходные данные для его расчёта.")
     return "\n\n".join(lines)
 
