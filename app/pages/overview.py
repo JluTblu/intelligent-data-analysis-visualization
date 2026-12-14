@@ -3,10 +3,9 @@ import pandas as pd
 from taipy.gui import Markdown, State, notify
 
 import charts
-from data import filter_cards, kpis, load_cards, options, table_view
+from data import filter_cards, kpis, load_cards, options, table_view, verdict_labels
 
 _cards = load_cards()
-_cards = _cards[_cards["Целевой класс"].isin(["Инцидент (Решён)", "False Positive"])].reset_index(drop=True)
 _first_day, _last_day = _cards["Дата"].min(), _cards["Дата"].max()
 
 date_from = _first_day.to_pydatetime()
@@ -15,11 +14,11 @@ criticality_lov = options(_cards, "Критичность")
 criticality_sel: list[str] = []
 source_lov = options(_cards, "Источник инцидента")
 source_sel: list[str] = []
-verdict_lov = ["Инцидент (Решён)", "False Positive"]
+verdict_lov = verdict_labels(_cards).value_counts().index.tolist()
 verdict_sel: list[str] = []
 
 period = ""
-kpi_total = kpi_positive = kpi_fp = ""
+kpi_total = kpi_positive = kpi_fp = kpi_other = kpi_unlabeled = ""
 fig_monthly = fig_verdicts = fig_criticality = None
 cards_table = pd.DataFrame()
 empty_state = False
@@ -38,6 +37,8 @@ def _view(cards: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp) -> dict:
         "kpi_total": f"{stats['total']:,}".replace(",", " "),
         "kpi_positive": f"{stats['positive']:,}".replace(",", " "),
         "kpi_fp": f"{stats['negative']:,}".replace(",", " "),
+        "kpi_other": f"{stats['other_verdicts']:,}".replace(",", " "),
+        "kpi_unlabeled": f"{stats['unlabeled']:,}".replace(",", " "),
         "fig_monthly": charts.monthly_classes(cards) if len(cards) else None,
         "fig_verdicts": charts.verdict_counts(cards) if len(cards) else None,
         "fig_criticality": charts.criticality_counts(cards) if len(cards) else None,
@@ -78,7 +79,7 @@ def on_reset(state: State):
 
 
 page = Markdown("""
-# Бинарная выборка карточек SOC
+# Обзор всех карточек SOC
 
 <|{period}|text|class_name=subtitle|>
 
@@ -94,15 +95,15 @@ page = Markdown("""
 
 <|{source_sel}|selector|lov={source_lov}|multiple|dropdown|label=Источник SIEM|on_change=on_filter|class_name=fullwidth|>
 
-<|{verdict_sel}|selector|lov={verdict_lov}|multiple|dropdown|label=Класс карточки|on_change=on_filter|class_name=fullwidth|>
+<|{verdict_sel}|selector|lov={verdict_lov}|multiple|dropdown|label=Вердикт|on_change=on_filter|class_name=fullwidth|>
 
 <|Сбросить фильтры|button|on_action=on_reset|>
 |>
 
 <|
-<|layout|columns=1 1 1|gap=12px|
+<|layout|columns=1 1 1 1 1|gap=12px|class_name=overview-kpis|
 <|part|class_name=card|
-**Карточек в бинарной выборке**
+**Всего карточек**
 <|{kpi_total}|text|class_name=kpi|>
 |>
 <|part|class_name=card|
@@ -113,6 +114,14 @@ page = Markdown("""
 **False Positive**
 <|{kpi_fp}|text|class_name=kpi|>
 |>
+<|part|class_name=card|
+**Другие вердикты**
+<|{kpi_other}|text|class_name=kpi|>
+|>
+<|part|class_name=card|
+**Без вердикта**
+<|{kpi_unlabeled}|text|class_name=kpi|>
+|>
 |>
 
 <|part|render={empty_state}|class_name=card|
@@ -121,11 +130,11 @@ page = Markdown("""
 
 <|layout|columns=1 1|gap=16px|
 <|part|render={not empty_state}|class_name=card|
-### Изменение целевых классов по месяцам
+### Состав потока по месяцам
 <|chart|figure={fig_monthly}|>
 |>
 <|part|render={not empty_state}|class_name=card|
-### Наиболее частые вердикты
+### Карточки по вердиктам
 <|chart|figure={fig_verdicts}|>
 |>
 |>

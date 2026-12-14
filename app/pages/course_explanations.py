@@ -71,7 +71,7 @@ globals().update(values(xai.DEFAULT_TEAM, CARD_IDS[sx_card], sx_feature))
 
 page = Markdown("""
 <|part|class_name=course-page|
-# Почему модель решила так?
+# SHAP Dataset
 Модель курса lgbm_gate1__v001 · фиксированный порог 1,93%. Красный вклад повышает оценку «Решён», синий — понижает.
 
 <|layout|columns=1 2|gap=16px|class_name=filter-grid|

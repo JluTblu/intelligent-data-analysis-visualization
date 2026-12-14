@@ -2,26 +2,18 @@
 import argparse
 from taipy.gui import Gui
 
-from pages import advisor, course_explanations, inference, overview, xai
+from pages import course_explanations, inference, overview
 
 root = """
 <|navbar|lov={nav}|>
 """
-nav = [("/overview", "Обзор потока"), ("/advisor", "Модель-советчик"), ("/xai", "Диагностика модели"),
-       ("/inference", "Инференс модели"), ("/explanations", "Почему так?")]
-
-pages = {
-    "/": root,
-    "overview": overview.page,
-    "advisor": advisor.page,
-    "xai": xai.page,
-    "inference": inference.page,
-    "explanations": course_explanations.page,
-}
-
-
-def on_page_load(state, page_name):
-    advisor.on_page_load(state, page_name)
+sections = [
+    ("overview", "Обзор потока", overview.page),
+    ("inference", "Инференс модели", inference.page),
+    ("explanations", "SHAP Dataset", course_explanations.page),
+]
+nav = [(f"/{path}", title) for path, title, _ in sections]
+pages = {"/": root, **{path: page for path, _, page in sections}}
 
 
 if __name__ == "__main__":
