@@ -105,3 +105,7 @@ i {
   .course-page .card { overflow-x: auto; }
   .course-page .taipy-chart { min-width: 600px; }
 }
+
+@media (max-width: 1100px) {
+  .overview-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

@@ -4,11 +4,13 @@ import textwrap
 import pandas as pd
 import plotly.graph_objects as go
 
+from data import NO_VERDICT, verdict_labels
+
 PALETTE = {
     "Инцидент (Решён)": "#C24E4E",
     "False Positive": "#547A9E",
     "Другой вердикт": "#A7AFB8",
-    "Не размечено": "#D6DADE",
+    NO_VERDICT: "#D6DADE",
 }
 
 
@@ -21,7 +23,7 @@ def monthly_classes(cards: pd.DataFrame) -> go.Figure:
     if len(months) > 1 and months[-1] not in tick_months:
         tick_months.append(months[-1])
     fig = go.Figure()
-    for label in ["Инцидент (Решён)", "False Positive", "Другой вердикт", "Не размечено"]:
+    for label in PALETTE:
         if label in grouped.columns:
             fig.add_bar(
                 x=months,
@@ -53,12 +55,12 @@ def monthly_classes(cards: pd.DataFrame) -> go.Figure:
 
 
 def verdict_counts(cards: pd.DataFrame) -> go.Figure:
-    values = cards["Вердикт"].fillna("Не размечен").value_counts().head(10).sort_values()
-    labels = [str(x) for x in values.index]
+    verdicts = verdict_labels(cards)
+    values = verdicts.value_counts().sort_values()
+    labels = values.index.tolist()
     ticktext = ["<br>".join(textwrap.wrap(label, width=26)) for label in labels]
-    colors = [PALETTE.get(cards.loc[cards["Вердикт"].fillna("Не размечен") == x, "Целевой класс"].iloc[0], "#8794A1")
-              if not cards.loc[cards["Вердикт"].fillna("Не размечен") == x].empty else "#8794A1"
-              for x in labels]
+    classes = cards["Целевой класс"].groupby(verdicts).first()
+    colors = [PALETTE[classes[label]] for label in labels]
     fig = go.Figure(go.Bar(x=values.values, y=labels, orientation="h", marker_color=colors))
     fig.update_layout(
         height=max(360, 42 * len(labels) + 80),
